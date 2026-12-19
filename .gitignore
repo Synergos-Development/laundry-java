@@ -1,0 +1,17 @@
+# Database credentials
+db.properties
+.env
+
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Java compiled files
+*.class
+
+# Logs
+*.log
