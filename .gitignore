@@ -1,6 +1,9 @@
 # Database credentials
 db.properties
 .env
+.env.*
+!.env.example
+.codex/
 
 # Maven
 target/
@@ -15,3 +18,8 @@ out/
 
 # Logs
 *.log
+
+# Kiriman asli anggota, termasuk konfigurasi lokal masing-masing
+/Ihsan_PBO_UI/
+/ProjectPBO/
+/ModulTransaksiLaundry_Gaza/
