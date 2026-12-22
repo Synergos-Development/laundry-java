@@ -1,4 +1,4 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.model.User;
 import java.awt.*;
@@ -28,7 +28,7 @@ public class MainFrame extends JFrame {
         judul.setForeground(Color.WHITE);
         nav.add(judul);
         nav.add(Box.createVerticalStrut(24));
-        String[] menu = {"Dashboard", "Pelanggan", "Layanan", "Transaksi", "Monitoring Status", "Pengambilan"};
+        String[] menu = {"Dashboard", "Pelanggan", "Layanan", "Transaksi", "Monitoring Status", "Pengambilan", "Laporan"};
         for (String nama : menu) {
             JButton tombol = Theme.button(nama);
             tombol.setHorizontalAlignment(SwingConstants.LEFT);
@@ -41,6 +41,11 @@ public class MainFrame extends JFrame {
             if (nama.equals("Dashboard")) {
                 aktif = tombol;
             }
+        }
+        if ("ADMIN".equals(user.getRole())) {
+            JButton pegawai = Theme.button("Pegawai");
+            pegawai.addActionListener(e -> bukaMenu(pegawai));
+            nav.add(pegawai);
         }
         nav.add(Box.createVerticalGlue());
         JLabel akun = new JLabel(user.getNama());
@@ -67,6 +72,8 @@ public class MainFrame extends JFrame {
         aktif = tombol;
         aktif.setBackground(Theme.ACCENT);
         JPanel panel = switch (tombol.getText()) {
+            case "Pegawai" -> new PegawaiPanel();
+            case "Laporan" -> new LaporanPanel();
             case "Pelanggan" -> new PelangganPanel();
             case "Layanan" -> new LayananPanel();
             case "Transaksi" -> {

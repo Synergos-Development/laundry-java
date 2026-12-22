@@ -1,4 +1,4 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.model.ItemTransaksi;
 import com.laundry.model.Pelanggan;

@@ -1,6 +1,7 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.dao.TransaksiDAO;
+import com.laundry.dao.TransaksiDAOImpl;
 import com.laundry.service.StatusService;
 import java.awt.*;
 import java.io.IOException;
@@ -10,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
 
 public class PengambilanPanel extends JPanel {
     private final int userId;
-    private final TransaksiDAO transaksiDAO = new TransaksiDAO();
+    private final TransaksiDAO transaksiDAO = new TransaksiDAOImpl();
     private final StatusService service = new StatusService();
     private final JTextField kode = new JTextField();
     private final JTable tabel = TampilanMaster.buatTabel(

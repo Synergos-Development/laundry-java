@@ -1,6 +1,7 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.dao.LayananDAO;
+import com.laundry.dao.LayananDAOImpl;
 import com.laundry.model.Layanan;
 import java.awt.GridLayout;
 import java.io.IOException;
@@ -10,7 +11,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 public class LayananPanel extends JPanel {
-    private final LayananDAO dao = new LayananDAO();
+    private final LayananDAO dao = new LayananDAOImpl();
     private final JTextField nama = new JTextField();
     private final JTextField harga = new JTextField();
     private final JTextField satuan = new JTextField();

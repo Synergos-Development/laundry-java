@@ -1,6 +1,7 @@
 package com.laundry.service;
 
 import com.laundry.dao.TransaksiDAO;
+import com.laundry.dao.TransaksiDAOImpl;
 import com.laundry.model.*;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class TransaksiService {
     private static final BigDecimal BATAS_NOMINAL = new BigDecimal("9999999999.99");
-    private final TransaksiDAO transaksiDAO = new TransaksiDAO();
+    private final TransaksiDAO transaksiDAO = new TransaksiDAOImpl();
 
     public ItemTransaksi buatItem(Layanan layanan, String input) {
         String nilai = input == null ? "" : input.strip().replace(',', '.');
