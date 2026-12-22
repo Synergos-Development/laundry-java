@@ -1,7 +1,9 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.dao.LayananDAO;
+import com.laundry.dao.LayananDAOImpl;
 import com.laundry.dao.PelangganDAO;
+import com.laundry.dao.PelangganDAOImpl;
 import com.laundry.model.*;
 import com.laundry.service.TransaksiService;
 import java.awt.*;
@@ -14,8 +16,8 @@ import javax.swing.table.DefaultTableModel;
 
 public class TransaksiPanel extends JPanel {
     private final User userLogin;
-    private final PelangganDAO pelangganDAO = new PelangganDAO();
-    private final LayananDAO layananDAO = new LayananDAO();
+    private final PelangganDAO pelangganDAO = new PelangganDAOImpl();
+    private final LayananDAO layananDAO = new LayananDAOImpl();
     private final TransaksiService service = new TransaksiService();
     private final List<ItemTransaksi> keranjang = new ArrayList<>();
 

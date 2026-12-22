@@ -1,4 +1,4 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import java.awt.*;
 import javax.swing.*;

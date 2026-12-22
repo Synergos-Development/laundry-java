@@ -1,8 +1,6 @@
 package com.laundry.model;
 
-public class Pelanggan {
-    private Integer id;
-    private String nama;
+public class Pelanggan extends Orang {
     private String noHp;
     private String alamat;
 
@@ -10,26 +8,14 @@ public class Pelanggan {
     }
 
     public Pelanggan(Integer id, String nama, String noHp, String alamat) {
-        this.id = id;
-        this.nama = nama;
+        super(id, nama);
         this.noHp = noHp;
         this.alamat = alamat;
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getNama() {
-        return nama;
-    }
-
-    public void setNama(String nama) {
-        this.nama = nama;
+    @Override
+    public String getIdentitas() {
+        return noHp;
     }
 
     public String getNoHp() {

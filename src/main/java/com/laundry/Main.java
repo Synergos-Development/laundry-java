@@ -1,12 +1,12 @@
 package com.laundry;
 
-import com.laundry.config.DatabaseConnection;
-import com.laundry.view.LoginFrame;
+import com.laundry.util.KoneksiDB;
+import com.laundry.ui.LoginFrame;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.PreparedStatement;
 import javax.swing.SwingUtilities;
 
 public class Main {
@@ -17,9 +17,9 @@ public class Main {
         }
 
         // Uji koneksi tanpa mengubah data. Semua sumber daya ditutup otomatis.
-        try (Connection connection = DatabaseConnection.getConnection();
-             Statement statement = connection.createStatement();
-             ResultSet result = statement.executeQuery("SELECT 1")) {
+        try (Connection connection = KoneksiDB.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT 1");
+             ResultSet result = statement.executeQuery()) {
 
             if (!result.next() || result.getInt(1) != 1) {
                 throw new SQLException("Hasil SELECT 1 tidak sesuai.");

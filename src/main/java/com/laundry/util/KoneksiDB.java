@@ -1,4 +1,4 @@
-package com.laundry.config;
+package com.laundry.util;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -9,7 +9,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-public class DatabaseConnection {
+public class KoneksiDB {
     public static Connection getConnection() throws IOException, SQLException {
         // Baca konfigurasi dari folder utama proyek.
         Properties config = new Properties();

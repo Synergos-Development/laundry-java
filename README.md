@@ -15,7 +15,7 @@ docker exec -i postgres-general psql -X -v ON_ERROR_STOP=1 -U admin_db -d laundr
 
 ### Akun awal untuk demo lokal
 
-Pada database latihan, jalankan seed untuk menambahkan satu petugas, tiga pelanggan, dan tiga layanan fiktif. Seed melewati setiap tabel yang sudah berisi data. Jika tabel `users` sudah memiliki akun, gunakan akun yang tersedia.
+Pada database latihan kosong, seed membuat lima baris contoh pada masing-masing dari enam tabel. Jika sudah ada akun, pelanggan, atau layanan, seluruh seed dilewati. Untuk demo CRUD pegawai, masuk sebagai `demo_admin` dengan password demo yang sama.
 
 ```sh
 docker exec -i postgres-general psql -X -v ON_ERROR_STOP=1 -U admin_db -d laundry_db < database/seed.sql
@@ -49,3 +49,40 @@ Untuk menguji koneksi tanpa membuka GUI, jalankan `mvn compile exec:java -Dexec.
 4. Pada Pengambilan, cari kode transaksi dan konfirmasi penyerahan untuk mencatat `DIAMBIL`. Riwayat mencatat waktu dan petugas setiap kali status berubah.
 
 Dashboard menampilkan nilai seluruh transaksi. Skema saat ini belum mencatat pembayaran.
+
+## Struktur untuk presentasi PBO
+
+Diagram relasi berikut menunjukkan bahwa satu transaksi dapat mencakup beberapa layanan. Detail menyimpan kuantitas, harga satuan saat pemesanan, dan subtotal. Petugas penerima tercatat pada transaksi, sedangkan setiap perubahan status mencatat petugas pelaksananya.
+
+```mermaid
+erDiagram
+    pelanggan ||--o{ transaksi : memesan
+    users ||--o{ transaksi : menerima
+    transaksi ||--o{ detail_transaksi : memuat
+    layanan ||--o{ detail_transaksi : dipilih
+    transaksi ||--o{ riwayat_status : mengalami
+    users ||--o{ riwayat_status : mencatat
+```
+
+Diagram class berikut menampilkan hierarki model dan satu contoh pola DAO yang berlaku pada keenam tabel. `Orang` menyimpan ID dan nama. Implementasi `getIdentitas()` pada pelanggan mengembalikan nomor HP dan pada petugas mengembalikan username. Panel menggunakan tipe interface untuk mengakses implementasi JDBC.
+
+```mermaid
+classDiagram
+    class Orang {
+        <<abstract>>
+        -Integer id
+        -String nama
+        +getIdentitas() String*
+    }
+    Orang <|-- Pelanggan
+    Orang <|-- User
+    class PelangganDAO {
+        <<interface>>
+    }
+    PelangganDAO <|.. PelangganDAOImpl
+    PelangganPanel --> PelangganDAO
+    PelangganDAOImpl ..> Pelanggan
+    PelangganDAOImpl ..> KoneksiDB
+```
+
+Untuk demo, gunakan menu Pelanggan, Layanan, dan Pegawai (akun admin) untuk CRUD. Menu Laporan menampilkan hasil JOIN transaksi dan pelanggan dengan filter kode. Menu Monitoring Status menampilkan riwayat per transaksi.
