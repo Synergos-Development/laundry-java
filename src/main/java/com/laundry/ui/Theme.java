@@ -1,4 +1,4 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import java.awt.*;
 import java.time.LocalDateTime;
@@ -39,13 +39,13 @@ class Theme {
         return panel;
     }
 
-    static void halaman(JPanel panel, String judul, JButton muatUlang) {
+    static void halaman(JPanel panel, String judul, JComponent aksi) {
         panel.setLayout(new BorderLayout(0, 18));
         panel.setBackground(Color.WHITE);
         panel.setBorder(BorderFactory.createEmptyBorder(22, 24, 22, 24));
         JPanel atas = baris();
         atas.add(heading(judul), BorderLayout.WEST);
-        atas.add(muatUlang, BorderLayout.EAST);
+        atas.add(aksi, BorderLayout.EAST);
         panel.add(atas, BorderLayout.NORTH);
     }
 }

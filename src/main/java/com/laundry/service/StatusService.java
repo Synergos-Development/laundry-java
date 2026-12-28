@@ -1,8 +1,10 @@
 package com.laundry.service;
 
-import com.laundry.config.DatabaseConnection;
+import com.laundry.util.KoneksiDB;
 import com.laundry.dao.RiwayatStatusDAO;
+import com.laundry.dao.RiwayatStatusDAOImpl;
 import com.laundry.dao.TransaksiDAO;
+import com.laundry.dao.TransaksiDAOImpl;
 import com.laundry.model.RiwayatStatus;
 import java.io.IOException;
 import java.sql.Connection;
@@ -12,8 +14,8 @@ import java.util.List;
 
 public class StatusService {
     private static final List<String> URUTAN = List.of("DITERIMA", "DIPROSES", "SIAP_DIAMBIL", "DIAMBIL");
-    private final TransaksiDAO transaksiDAO = new TransaksiDAO();
-    private final RiwayatStatusDAO riwayatDAO = new RiwayatStatusDAO();
+    private final TransaksiDAO transaksiDAO = new TransaksiDAOImpl();
+    private final RiwayatStatusDAO riwayatDAO = new RiwayatStatusDAOImpl();
 
     public String statusBerikutnya(String status) {
         int index = status == null ? -1 : URUTAN.indexOf(status);
@@ -34,7 +36,7 @@ public class StatusService {
             throw new IllegalArgumentException("Status tujuan tidak valid.");
         }
         String statusLama = URUTAN.get(tujuan - 1);
-        try (Connection connection = DatabaseConnection.getConnection()) {
+        try (Connection connection = KoneksiDB.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 if (!transaksiDAO.ubahStatus(connection, transaksiId, statusLama, statusBaru)) {

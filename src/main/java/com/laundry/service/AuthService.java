@@ -1,13 +1,14 @@
 package com.laundry.service;
 
 import com.laundry.dao.UserDAO;
+import com.laundry.dao.UserDAOImpl;
 import com.laundry.model.User;
 import java.io.IOException;
 import java.sql.SQLException;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class AuthService {
-    private final UserDAO userDAO = new UserDAO();
+    private final UserDAO userDAO = new UserDAOImpl();
 
     public User login(String username, String password) throws IOException, SQLException {
         if (username == null || username.isBlank() || password == null || password.isBlank()) {

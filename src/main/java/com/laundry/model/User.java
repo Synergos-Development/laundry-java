@@ -1,8 +1,6 @@
 package com.laundry.model;
 
-public class User {
-    private Integer id;
-    private String nama;
+public class User extends Orang {
     private String username;
     private String password;
     private String role;
@@ -11,27 +9,15 @@ public class User {
     }
 
     public User(Integer id, String nama, String username, String password, String role) {
-        this.id = id;
-        this.nama = nama;
+        super(id, nama);
         this.username = username;
         this.password = password;
         this.role = role;
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getNama() {
-        return nama;
-    }
-
-    public void setNama(String nama) {
-        this.nama = nama;
+    @Override
+    public String getIdentitas() {
+        return username;
     }
 
     public String getUsername() {

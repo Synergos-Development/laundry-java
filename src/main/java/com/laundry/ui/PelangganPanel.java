@@ -1,6 +1,7 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.dao.PelangganDAO;
+import com.laundry.dao.PelangganDAOImpl;
 import com.laundry.model.Pelanggan;
 import java.awt.Color;
 import java.awt.GridLayout;
@@ -11,7 +12,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 public class PelangganPanel extends JPanel {
-    private final PelangganDAO dao = new PelangganDAO();
+    private final PelangganDAO dao = new PelangganDAOImpl();
     private final JTextField nama = new JTextField();
     private final JTextField noHp = new JTextField();
     private final JTextArea alamat = new JTextArea(2, 20);

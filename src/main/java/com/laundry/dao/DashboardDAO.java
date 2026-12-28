@@ -1,6 +1,6 @@
 package com.laundry.dao;
 
-import com.laundry.config.DatabaseConnection;
+import com.laundry.util.KoneksiDB;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -21,7 +21,7 @@ public class DashboardDAO {
                        COALESCE(SUM(total_harga), 0) AS nilai
                 FROM transaksi
                 """;
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = KoneksiDB.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet result = statement.executeQuery()) {
             result.next();

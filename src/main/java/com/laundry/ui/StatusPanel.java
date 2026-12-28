@@ -1,7 +1,9 @@
-package com.laundry.view;
+package com.laundry.ui;
 
 import com.laundry.dao.RiwayatStatusDAO;
+import com.laundry.dao.RiwayatStatusDAOImpl;
 import com.laundry.dao.TransaksiDAO;
+import com.laundry.dao.TransaksiDAOImpl;
 import com.laundry.service.StatusService;
 import java.awt.*;
 import java.io.IOException;
@@ -11,8 +13,8 @@ import javax.swing.table.DefaultTableModel;
 
 public class StatusPanel extends JPanel {
     private final int userId;
-    private final TransaksiDAO transaksiDAO = new TransaksiDAO();
-    private final RiwayatStatusDAO riwayatDAO = new RiwayatStatusDAO();
+    private final TransaksiDAO transaksiDAO = new TransaksiDAOImpl();
+    private final RiwayatStatusDAO riwayatDAO = new RiwayatStatusDAOImpl();
     private final StatusService service = new StatusService();
     private final JTable tabel = TampilanMaster.buatTabel(
             "ID", "Kode transaksi", "Pelanggan", "Masuk", "Estimasi selesai", "Status");
